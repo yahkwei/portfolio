@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blake Wright - Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="#home">Portfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Hi, I'm <span class="highlight">Blake Wright</span></h1>
+            <p class="hero-subtitle">Full-Stack Developer & Game Developer</p>
+            <p class="hero-description">I create innovative software solutions, from AI-powered applications to engaging 2D games and secure web platforms.</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text" style="max-width: 100%; text-align: center;">
+                    <p>I'm a passionate full-stack developer and game creator with a Bachelor's in Information Technology from Victoria University (2024). I specialize in building secure, privacy-focused applications and engaging interactive experiences.</p>
+                    <p>My work spans from AI-powered desktop applications like AtlasAI that prioritize data privacy, to mobile security solutions like GuardTouch, and immersive 2D games across multiple platforms. I'm driven by solving real-world problems through innovative technology.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>2024</h3>
+                            <p>Graduated VU</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>Full-Stack</h3>
+                            <p>Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">A selection of my recent work</p>
+            <div class="projects-grid">
+                <div class="project-card" data-project="atlasai">
+                    <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="atlasai">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>AtlasAI</h3>
+                        <p>A non-intrusive macro/template-based AI program stored directly in your directory to eliminate data leaks. Privacy-first AI solution that keeps all data local and secure.</p>
+                        <div class="project-tags">
+                            <span class="tag">AI/ML</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">Privacy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="guardtouch">
+                    <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="guardtouch">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>GuardTouch</h3>
+                        <p>Mobile security application that sends email alerts with precise location data if a phone remains unlocked for over 5 minutes. Helps prevent theft and track device location.</p>
+                        <div class="project-tags">
+                            <span class="tag">Mobile</span>
+                            <span class="tag">Security</span>
+                            <span class="tag">GPS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="gvc">
+                    <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="gvc">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>GVC Charity Website</h3>
+                        <p>Professional charity website built with modern web technologies. Responsive design optimized for donations and community engagement.</p>
+                        <div class="project-tags">
+                            <span class="tag">Web</span>
+                            <span class="tag">HTML/CSS</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="games">
+                    <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="games">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>2D Game Collection</h3>
+                        <p>Multiple 2D games including a side-scrolling action game, tower defence mobile game, and a top-down vampire survivors-style game. Built for web, mobile, and desktop platforms.</p>
+                        <div class="project-tags">
+                            <span class="tag">Game Dev</span>
+                            <span class="tag">Unity/Godot</span>
+                            <span class="tag">Multi-platform</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="virtualfigure">
+                    <div class="project-image" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="virtualfigure">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Virtual Figure Backend</h3>
+                        <p>Backend system for a virtual figure application that enables 3D models to copy and re-enact movements in real-time through camera tracking. Advanced motion capture technology.</p>
+                        <div class="project-tags">
+                            <span class="tag">Backend</span>
+                            <span class="tag">3D</span>
+                            <span class="tag">Motion Capture</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="csvconverter">
+                    <div class="project-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="csvconverter">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>CSV to YAML Converter</h3>
+                        <p>Utility tool for converting CSV files to YAML format. Streamlined data transformation solution for developers and data analysts.</p>
+                        <div class="project-tags">
+                            <span class="tag">Python</span>
+                            <span class="tag">Data Processing</span>
+                            <span class="tag">CLI Tool</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card" data-project="portfolio">
+                    <div class="project-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                        <div class="project-overlay">
+                            <a href="#" class="project-link" data-project="portfolio">View Project</a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Portfolio Website</h3>
+                        <p>This responsive portfolio website showcasing my projects and skills. Built with modern HTML5, CSS3, and JavaScript with smooth animations and mobile-first design.</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Frontend</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">HTML5</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">CSS3</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">JavaScript</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">React</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Responsive Design</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 93%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Backend & Languages</h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Python</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Node.js</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">API Development</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Database Design</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 82%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">System Architecture</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Specializations & Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Game Development</span>
+                        <span class="skill-tag">AI/ML</span>
+                        <span class="skill-tag">Mobile Development</span>
+                        <span class="skill-tag">3D Graphics</span>
+                        <span class="skill-tag">Motion Capture</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Unity/Godot</span>
+                        <span class="skill-tag">Data Processing</span>
+                        <span class="skill-tag">Security</span>
+                        <span class="skill-tag">Privacy</span>
+                        <span class="skill-tag">CLI Tools</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title">Education & Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">2024</div>
+                    <div class="timeline-content">
+                        <h3>Bachelor of Information Technology</h3>
+                        <h4>Victoria University</h4>
+                        <p>Graduated with a comprehensive understanding of software development, system architecture, and modern technology solutions.</p>
+                        <ul>
+                            <li>Specialized in full-stack development and software engineering</li>
+                            <li>Completed multiple capstone projects including AtlasAI and GuardTouch</li>
+                            <li>Strong foundation in programming, databases, and system design</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2023 - 2024</div>
+                    <div class="timeline-content">
+                        <h3>Independent Developer</h3>
+                        <h4>Freelance & Personal Projects</h4>
+                        <p>Developed multiple innovative applications and games, focusing on privacy, security, and user experience.</p>
+                        <ul>
+                            <li>Created AtlasAI - privacy-focused AI application</li>
+                            <li>Developed GuardTouch mobile security solution</li>
+                            <li>Built multiple 2D games for web, mobile, and desktop platforms</li>
+                            <li>Designed and developed websites including GVC charity website</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">2022 - 2024</div>
+                    <div class="timeline-content">
+                        <h3>Full-Stack Development Projects</h3>
+                        <h4>Various Technologies</h4>
+                        <p>Worked on diverse projects spanning web development, game development, AI, and security applications.</p>
+                        <ul>
+                            <li>Backend development for virtual figure motion capture system</li>
+                            <li>Data processing tools including CSV to YAML converter</li>
+                            <li>Cross-platform game development (web, mobile, desktop)</li>
+                            <li>Privacy-first application architecture and design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">I'm always open to discussing new projects and opportunities</p>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:blakework.w@gmail.com" style="color: #666; text-decoration: none;">blakework.w@gmail.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:0478454072" style="color: #666; text-decoration: none;">0478 454 072</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Melbourne, Australia</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">Instagram</a>
+                    </div>
+                </div>
+                <form class="contact-form" action="mailto:blakework.w@gmail.com" method="post" enctype="text/plain">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your Message" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Blake Wright. All rights reserved.</p>
+            <p>Built with ❤️ and modern web technologies</p>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

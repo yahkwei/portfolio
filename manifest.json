@@ -1,0 +1,111 @@
+{
+  "name": "FitSmart - Smart Fitness Assistant",
+  "short_name": "FitSmart",
+  "description": "Intelligent fitness assistant with PubMed research integration",
+  "start_url": "/atlas.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/mobile-1.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "screenshots/tablet-1.png",
+      "sizes": "768x1024",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "features": [
+    "Smart workout generation",
+    "PubMed research integration",
+    "Intelligent fitness assistant",
+    "Offline workout plans",
+    "Haptic feedback",
+    "Research-based recommendations"
+  ],
+  "shortcuts": [
+    {
+      "name": "Create Workout",
+      "short_name": "Workout",
+      "description": "Generate a new workout plan",
+      "url": "/atlas.html?action=workout",
+      "icons": [
+        {
+          "src": "icons/workout-shortcut.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Latest Research",
+      "short_name": "Research",
+      "description": "View latest fitness research",
+      "url": "/atlas.html?action=research",
+      "icons": [
+        {
+          "src": "icons/research-shortcut.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
