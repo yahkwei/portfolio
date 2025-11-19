@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Azure - Blake Wright</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .azure-hero {
+            background: linear-gradient(135deg, #0078d4 0%, #00bcf2 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .azure-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .azure-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        .azure-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .azure-section {
+            margin-bottom: 3rem;
+        }
+        
+        .azure-section h2 {
+            font-size: 2rem;
+            color: #0078d4;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #0078d4;
+            padding-bottom: 0.5rem;
+        }
+        
+        .azure-section h3 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .azure-section p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .azure-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .azure-section li {
+            color: #666;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .azure-section li::before {
+            content: '☁️';
+            position: absolute;
+            left: 0;
+        }
+        
+        .azure-badge {
+            display: inline-block;
+            background: #0078d4;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #0078d4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .back-link:hover {
+            color: #00bcf2;
+            text-decoration: underline;
+        }
+        
+        .azure-timeline {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .azure-goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .goal-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid #0078d4;
+        }
+        
+        .goal-card h4 {
+            color: #0078d4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .goal-card p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Phase Cards */
+        .phase-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid #0078d4;
+            transition: var(--transition);
+        }
+
+        .phase-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .phase-number {
+            background: #0078d4;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .phase-header h3 {
+            margin: 0;
+            color: #0078d4;
+            font-size: 1.5rem;
+        }
+
+        .phase-content h4 {
+            color: #333;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .phase-content ul {
+            margin-bottom: 1rem;
+        }
+
+        .phase-checklist {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .phase-checklist ul {
+            margin-top: 0.5rem;
+        }
+
+        .specialization-paths {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .path-card {
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid #0078d4;
+        }
+
+        .path-card h5 {
+            color: #0078d4;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .path-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html">Portfolio</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#projects">Projects</a></li>
+                <li><a href="index.html#skills">Skills</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Azure Hero Section -->
+    <section class="azure-hero">
+        <div class="container">
+            <h1>Mastering Microsoft Azure</h1>
+            <p>My journey into cloud computing excellence and enterprise-grade solutions</p>
+            <div style="margin-top: 2rem;">
+                <span class="azure-badge">Cloud Computing</span>
+                <span class="azure-badge">Azure</span>
+                <span class="azure-badge">Infrastructure</span>
+                <span class="azure-badge">In Progress</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Azure Content -->
+    <section class="azure-content">
+        <div class="container">
+            <a href="index.html#projects" class="back-link">← Back to Portfolio</a>
+            
+            <div class="azure-section">
+                <h2>About This Project</h2>
+                <p>This is my next big project - a comprehensive journey to master Microsoft Azure, one of the world's leading cloud computing platforms. I'm dedicating myself to becoming proficient in cloud architecture, infrastructure management, and Azure services to build scalable, secure, and efficient cloud solutions.</p>
+                <p>Azure offers a vast ecosystem of services for computing, storage, networking, databases, AI, and more. My goal is to gain deep expertise across the platform and apply it to real-world enterprise solutions.</p>
+            </div>
+
+            <div class="azure-section">
+                <h2>Learning Roadmap</h2>
+                <p style="margin-bottom: 2rem; font-size: 1.1rem; color: #333;">A comprehensive 10-phase journey from cloud fundamentals to advanced specialization</p>
+                
+                <!-- Phase 1 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 1</span>
+                        <h3>Foundation: Learn the Basics and Get Comfortable</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>Cloud fundamentals: IaaS, PaaS, SaaS, regions, availability zones, tenancy, shared responsibility</li>
+                            <li>Core Azure services: Virtual Machines, Storage Accounts, Virtual Networks, Azure AD, App Service, Azure Functions, SQL Database, Key Vault</li>
+                            <li>Basic Linux and Windows server familiarity: starting, stopping, remote access, troubleshooting</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Spin up a simple web server on an Azure VM and serve a static site. Add screenshots and endpoints to portfolio.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Familiar with cloud fundamentals and core Azure services including VMs, Storage, VNet, App Service and Azure AD.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Azure account created, portal explored</li>
+                                <li>One VM deployed and accessible</li>
+                                <li>Basic portal navigation screenshots saved</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 2</span>
+                        <h3>Core Platform Skills: Networking, Identity, Storage, Compute</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>Deepen networking: VNets, subnets, NSGs, peering, private endpoints, load balancers</li>
+                            <li>Identity & access: Azure AD basics, users, groups, service principals, RBAC</li>
+                            <li>Storage & databases: blob, file, table, SQL Database basics and access patterns</li>
+                            <li>Cost awareness: cost analysis and tagging basics</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Design and deploy a small three-tier app: web app in App Service, SQL Database backend, VNets and NSG rules restricting access. Document architecture diagram and design choices.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Designed and deployed a three-tier application on Azure using VNets, App Service and SQL Database with RBAC and network controls.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Diagram of architecture (PNG or draw.io)</li>
+                                <li>Implementation notes: how you connected services and secured them</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 3</span>
+                        <h3>Automation and Infrastructure as Code (IaC)</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>IaC concepts and tools: Terraform (preferred for multi-cloud), ARM or Bicep (Azure native)</li>
+                            <li>Scripting basics: PowerShell and/or Azure CLI</li>
+                            <li>Source control: Git and branch workflows</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Write Terraform modules to provision: resource group, storage, a function app or VM, and a Service Bus or App Service. Keep it parametric and reusable. Host code on GitHub.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Automated Azure resource provisioning using Terraform modules and Azure CLI scripts stored in Git.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Terraform repo with modules, README, and example usage</li>
+                                <li>Scripts to destroy and rebuild the environment reliably</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 4 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 4</span>
+                        <h3>DevOps Essentials: CI/CD and Pipelines</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>CI/CD concepts and pipeline building: Azure DevOps pipelines or GitHub Actions</li>
+                            <li>Build pipelines that run tests, build artifacts, and deploy to Azure</li>
+                            <li>Container basics: Docker images, registries, running containers in Azure (Container Instances or Container Apps)</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Full CI/CD pipeline: on push to main run tests, build Docker image, push to ACR and deploy to Azure Container App or App Service. Show pipeline YAML and logs in portfolio.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Built CI/CD pipelines using Azure DevOps / GitHub Actions to automate build, test and deployment to Azure.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Working YAML pipeline in repo</li>
+                                <li>Pipeline logs/screenshots and short video showing end-to-end deploy</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 5 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 5</span>
+                        <h3>Serverless, Integration and Messaging</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>Azure Functions and Logic Apps for serverless compute and orchestration</li>
+                            <li>Azure Integration Services: Service Bus, Event Grid, API Management, Logic Apps workflows and patterns</li>
+                            <li>Pub/sub, queues, event-driven design and durable functions patterns</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Build an event-driven pipeline: source event → Event Grid → Function transforms → Service Bus → consumer processes → results stored in Blob or Data Lake. Add API Management fronting a function as optional step.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Implemented event-driven integration using Event Grid, Service Bus, Logic Apps and Azure Functions with documented retry and error handling strategy.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Architecture diagram and sequence flow</li>
+                                <li>Example messages and logs showing end-to-end processing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 6 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 6</span>
+                        <h3>Observability and Production Readiness</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>Azure Monitor, Application Insights, logging strategies, alerts, and dashboards</li>
+                            <li>Health checks, SLOs and basic incident runbooks</li>
+                            <li>Secrets management using Key Vault and secure application identities via managed identities</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Add monitoring and alerting to an earlier project, create dashboards, and simulate an incident then record the steps taken to resolve it.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Implemented observability with Azure Monitor and Application Insights, created dashboards and alerting to track service health and performance.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Alerts configured and tested</li>
+                                <li>Runbook documentation for a simulated outage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 7 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 7</span>
+                        <h3>Security and Governance</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Learn:</h4>
+                        <ul>
+                            <li>Network security, identity security, RBAC principles, conditional access</li>
+                            <li>Azure Policy and blueprints</li>
+                            <li>Secure development lifecycles and cloud hardening best practices</li>
+                            <li>Cost optimization and tagging strategies</li>
+                        </ul>
+                        <h4>Portfolio Project:</h4>
+                        <p>Create an environment hardened by policies: enforce storage encryption, require Key Vault secrets, implement role separation and resource tagging via policies.</p>
+                        <h4>Resume Bullet:</h4>
+                        <p><em>Applied Azure Policy and RBAC to enforce security controls and governance across resource groups.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>Policy definitions and results screenshots</li>
+                                <li>Security checklist showing configurations applied</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 8 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 8</span>
+                        <h3>Advanced Topics and Specialization</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>Choose a Path (or combine):</h4>
+                        <div class="specialization-paths">
+                            <div class="path-card">
+                                <h5>DevOps Specialization</h5>
+                                <p>Advanced pipelines, GitOps, Kubernetes on Azure (AKS), advanced IaC, GitOps with Flux/Argo or Azure Arc</p>
+                            </div>
+                            <div class="path-card">
+                                <h5>Cloud/Platform Engineering</h5>
+                                <p>Landing zones, Bicep/ARM templating at scale, Azure Governance, networking at scale, ExpressRoute and hybrid connectivity</p>
+                            </div>
+                            <div class="path-card">
+                                <h5>Integration Engineering</h5>
+                                <p>Deep mastery of Logic Apps, API Management, enterprise patterns, message choreography, performance tuning and high throughput systems</p>
+                            </div>
+                            <div class="path-card">
+                                <h5>Site Reliability Engineering</h5>
+                                <p>Chaos testing, autoscaling strategies, advanced monitoring and observability, runbooks and blameless postmortems</p>
+                            </div>
+                        </div>
+                        <h4>Project Examples:</h4>
+                        <ul>
+                            <li>GitOps deployment into AKS with Helm charts and monitoring via Prometheus/Grafana</li>
+                            <li>Build a multi-subscription landing zone with Terraform modules and deploy a sample workload</li>
+                            <li>Create an enterprise API gateway with policies in API Management and versioning</li>
+                        </ul>
+                        <h4>Resume Bullet Example:</h4>
+                        <p><em>Designed and implemented a scalable AKS-based deployment using GitOps with automated canary deployments and integrated monitoring.</em></p>
+                        <div class="phase-checklist">
+                            <strong>Checklist:</strong>
+                            <ul>
+                                <li>One or two substantial repos with documentation</li>
+                                <li>Architecture whitepaper-style document explaining tradeoffs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 9 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 9</span>
+                        <h3>Certifications, Proof Points and Interview Prep</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Do:</h4>
+                        <ul>
+                            <li>Use certifications as proof of knowledge paired with projects</li>
+                            <li>Popular entry certs: Cloud Fundamentals and role-based certs for developer, DevOps and architect tracks</li>
+                            <li>Verify current exam names on Microsoft Learn when ready</li>
+                            <li>Prepare for interviews: practice whiteboard architecture, explain past projects end-to-end</li>
+                            <li>Show Terraform and pipeline YAML, explain security and cost tradeoffs</li>
+                            <li>Be ready to debug live or review logs</li>
+                            <li>Create short case studies: problem, constraints, design, implementation, testing, metrics and lessons learned</li>
+                        </ul>
+                        <h4>Portfolio Items to Include:</h4>
+                        <ul>
+                            <li>GitHub links to code, pipeline YAML, Terraform modules</li>
+                            <li>Architecture diagrams and one-page case studies</li>
+                            <li>Short demo videos or GIFs showing deployments or flows</li>
+                            <li>README with how to reproduce locally or in a sandbox</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Phase 10 -->
+                <div class="phase-card">
+                    <div class="phase-header">
+                        <span class="phase-number">Phase 10</span>
+                        <h3>Continuous Learning and Community</h3>
+                    </div>
+                    <div class="phase-content">
+                        <h4>What to Keep Doing:</h4>
+                        <ul>
+                            <li>Read Azure release notes and Microsoft Learn modules regularly</li>
+                            <li>Contribute to open source projects or create reusable modules (Terraform modules, Bicep snippets)</li>
+                            <li>Join local cloud meetups and communities, attend webinars or present one talk based on a project</li>
+                            <li>Keep iterating on portfolio: remove older small projects, replace with deeper, better documented ones</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="azure-section">
+                <h2>Progress Tracking</h2>
+                <p style="margin-bottom: 2rem;">As I complete each phase, I'll update this portfolio with projects, documentation, and learnings. Check back regularly to see my progress!</p>
+                <div style="background: var(--light-bg); padding: 2rem; border-radius: 10px; text-align: center;">
+                    <p style="font-size: 1.2rem; color: #666; margin: 0;"><strong>Current Status:</strong> Starting Phase 1 - Foundation</p>
+                    <p style="color: #999; margin-top: 0.5rem; margin-bottom: 0;">Last updated: <span id="lastUpdated">In Progress</span></p>
+                </div>
+            </div>
+
+            <div class="azure-section" style="text-align: center; padding: 2rem; background: var(--light-bg); border-radius: 10px;">
+                <h2>Stay Tuned</h2>
+                <p>This is an ongoing journey. As I progress, I'll be sharing my learnings, building projects, and documenting my path to Azure mastery.</p>
+                <p style="margin-top: 1rem;"><strong>Let's build the future in the cloud! ☁️</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Blake Wright. All rights reserved.</p>
+            <p>Built with ❤️ and modern web technologies</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
